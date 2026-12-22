@@ -1,0 +1,20 @@
+# Only the theme, setup scripts, lint configs and original photos are tracked.
+/*
+!/.gitignore
+!/README.md
+!/bin/
+/bin/wp
+!/design-source/
+/design-source/*
+!/design-source/media/
+!/tools/
+/tools/*/node_modules/
+/tools/*/vendor/
+!/public/
+/public/*
+!/public/wp-content/
+/public/wp-content/*
+!/public/wp-content/themes/
+/public/wp-content/themes/*
+!/public/wp-content/themes/dr-shilpa-shettys-dental-clinic/
+.DS_Store
