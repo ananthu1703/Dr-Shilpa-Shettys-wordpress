@@ -2,7 +2,7 @@
  * Dr. Shilpa Shetty's Dental Clinic - front-end behaviour.
  *
  * Scroll reveal, mobile menu, quick contact bar, accordion, service tabs,
- * reviews carousel, auto-sliding gallery and lightbox. No dependencies.
+ * auto-sliding reviews and gallery, and lightbox. No dependencies.
  *
  * @author  Ananthakrishnan A <ananthakrishnan.ajayan@gmail.com>
  */
@@ -47,6 +47,56 @@
 			},
 			{ passive: true }
 		);
+	}
+
+	/**
+	 * Advances a slider on a timer.
+	 *
+	 * Pauses on hover, focus and touch, and while the tab is hidden. Never
+	 * starts when the visitor prefers reduced motion.
+	 *
+	 * @author Ananthakrishnan A <ananthakrishnan.ajayan@gmail.com>
+	 *
+	 * @param {HTMLElement} element Slider that pauses on interaction.
+	 * @param {Function}    onTick  Called to show the next slide.
+	 * @return {{start: Function, stop: Function}} Controls for pausing from other events.
+	 */
+	function addAutoplay( element, onTick ) {
+		let timer = 0;
+		let resumeTimer = 0;
+
+		const stop = () => {
+			window.clearInterval( timer );
+			window.clearTimeout( resumeTimer );
+			timer = 0;
+		};
+
+		const start = () => {
+			stop();
+
+			if ( ! reducedMotion.matches && ! document.hidden ) {
+				timer = window.setInterval( onTick, 4000 );
+			}
+		};
+
+		element.addEventListener( 'mouseenter', stop );
+		element.addEventListener( 'mouseleave', start );
+		element.addEventListener( 'focusin', stop );
+		element.addEventListener( 'focusout', start );
+		element.addEventListener( 'touchstart', stop, { passive: true } );
+		element.addEventListener(
+			'touchend',
+			() => {
+				resumeTimer = window.setTimeout( start, 4000 );
+			},
+			{ passive: true }
+		);
+		document.addEventListener( 'visibilitychange', () => ( document.hidden ? stop() : start() ) );
+		reducedMotion.addEventListener( 'change', start );
+
+		start();
+
+		return { start, stop };
 	}
 
 	/**
@@ -281,9 +331,10 @@
 	}
 
 	/**
-	 * Reviews carousel with previous/next arrows and swipe.
+	 * Reviews carousel that slides on its own and on swipe.
 	 *
 	 * The number of visible reviews comes from the --dssdc-per-view CSS variable.
+	 * Nothing slides while every review already fits on screen.
 	 *
 	 * @author Ananthakrishnan A <ananthakrishnan.ajayan@gmail.com>
 	 *
@@ -305,9 +356,6 @@
 					const visible = position >= index && position < index + perView();
 
 					slide.setAttribute( 'aria-hidden', visible ? 'false' : 'true' );
-					slide.querySelectorAll( 'a' ).forEach( ( link ) => {
-						link.tabIndex = visible ? 0 : -1;
-					} );
 				} );
 			};
 
@@ -325,9 +373,10 @@
 				render();
 			};
 
-			carousel.querySelector( '[data-dssdc-carousel-prev]' ).addEventListener( 'click', () => move( -1 ) );
-			carousel.querySelector( '[data-dssdc-carousel-next]' ).addEventListener( 'click', () => move( 1 ) );
-			addSwipe( carousel.querySelector( '[data-dssdc-carousel-viewport]' ), ( direction ) => move( -direction ) );
+			const viewport = carousel.querySelector( '[data-dssdc-carousel-viewport]' );
+
+			addSwipe( viewport, ( direction ) => move( -direction ) );
+			addAutoplay( viewport, () => move( 1 ) );
 			window.addEventListener( 'resize', render );
 			render();
 		} );
@@ -336,8 +385,7 @@
 	/**
 	 * Gallery: pages of four photos that slide sideways on a timer.
 	 *
-	 * Pauses on hover, focus and touch, and when the tab is hidden. No
-	 * auto-play when the visitor prefers reduced motion.
+	 * Also pauses while the lightbox is open.
 	 *
 	 * @author Ananthakrishnan A <ananthakrishnan.ajayan@gmail.com>
 	 *
@@ -358,8 +406,6 @@
 		}
 
 		let index = 0;
-		let timer = 0;
-		let resumeTimer = 0;
 
 		const show = ( next ) => {
 			index = ( next + pages.length ) % pages.length;
@@ -374,39 +420,12 @@
 			} );
 		};
 
-		const stop = () => {
-			window.clearInterval( timer );
-			window.clearTimeout( resumeTimer );
-			timer = 0;
-		};
-
-		const start = () => {
-			stop();
-
-			if ( ! reducedMotion.matches ) {
-				timer = window.setInterval( () => show( index + 1 ), 4000 );
-			}
-		};
-
-		slider.addEventListener( 'mouseenter', stop );
-		slider.addEventListener( 'mouseleave', start );
-		slider.addEventListener( 'focusin', stop );
-		slider.addEventListener( 'focusout', start );
-		slider.addEventListener( 'touchstart', stop, { passive: true } );
-		slider.addEventListener(
-			'touchend',
-			() => {
-				resumeTimer = window.setTimeout( start, 4000 );
-			},
-			{ passive: true }
-		);
 		addSwipe( slider, ( direction ) => show( index - direction ) );
-
-		document.addEventListener( 'visibilitychange', () => ( document.hidden ? stop() : start() ) );
-		document.addEventListener( 'dssdc:lightbox', ( event ) => ( event.detail.open ? stop() : start() ) );
-
 		show( 0 );
-		start();
+
+		const autoplay = addAutoplay( slider, () => show( index + 1 ) );
+
+		document.addEventListener( 'dssdc:lightbox', ( event ) => ( event.detail.open ? autoplay.stop() : autoplay.start() ) );
 	}
 
 	/**

@@ -15,5 +15,5 @@ define( 'DSSDC_URI', get_template_directory_uri() );
 require DSSDC_DIR . '/inc/setup.php';
 require DSSDC_DIR . '/inc/helpers.php';
 require DSSDC_DIR . '/inc/fields.php';
-require DSSDC_DIR . '/inc/google-reviews.php';
+require DSSDC_DIR . '/inc/reviews.php';
 require DSSDC_DIR . '/inc/admin.php';

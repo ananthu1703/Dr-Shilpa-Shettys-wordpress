@@ -29,6 +29,6 @@ WordPress core, `wp-config.php`, uploads and plugins are not tracked.
 ```
 cd tools/phpcs && composer install && vendor/bin/phpcs
 cd tools/lint && npm install
-npx eslint ../../public/wp-content/themes/dr-shilpa-shettys-dental-clinic/assets/js
-npx stylelint "../../public/wp-content/themes/dr-shilpa-shettys-dental-clinic/assets/css/*.css"
+npx eslint -c .eslintrc.json --resolve-plugins-relative-to . ../../public/wp-content/themes/dr-shilpa-shettys-dental-clinic/assets/js
+npx stylelint --config .stylelintrc.json "../../public/wp-content/themes/dr-shilpa-shettys-dental-clinic/assets/css/*.css"
 ```

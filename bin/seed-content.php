@@ -130,18 +130,21 @@ foreach ( $dssdc_crops as $dssdc_crop ) {
 }
 
 $dssdc_options = array(
-	'clinic_name'      => "Dr.Shilpa Shetty's Dental Clinic",
-	'phone'            => '076768 59180',
-	'whatsapp_number'  => '917676859180',
-	'whatsapp_message' => "Hello, I would like to book an appointment at Dr. Shilpa Shetty's Dental Clinic.",
-	'address_full'     => '214,16th Main Road, 37th Cross Rd, 4th T Block East, Jayanagar, Bengaluru, Karnataka 560041',
-	'address_short'    => '4th T Block East, Jayanagar...',
-	'maps_url'         => 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode( "Dr. Shilpa Shetty's Dental Clinic, 214, 16th Main Road, 37th Cross Rd, 4th T Block East, Jayanagar, Bengaluru, Karnataka 560041" ),
-	'opening_days'     => 'Mon - Sat',
-	'opening_hours'    => "9:30 AM - 1:30 PM\n4:00 PM - 8:30 PM",
-	'closed_text'      => 'Sunday : Closed',
-	'copyright_text'   => '© Dr.Shilpa Shetty’s Dental Clinic. All rights reserved.',
-	'social_whatsapp'  => 'https://wa.me/917676859180',
+	'clinic_name'         => "Dr.Shilpa Shetty's Dental Clinic",
+	'phone'               => '076768 59180',
+	'whatsapp_number'     => '917676859180',
+	'whatsapp_message'    => "Hello, I would like to book an appointment at Dr. Shilpa Shetty's Dental Clinic.",
+	'address_full'        => '214,16th Main Road, 37th Cross Rd, 4th T Block East, Jayanagar, Bengaluru, Karnataka 560041',
+	'address_short'       => '4th T Block East, Jayanagar...',
+	'maps_url'            => 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode( "Dr. Shilpa Shetty's Dental Clinic, 214, 16th Main Road, 37th Cross Rd, 4th T Block East, Jayanagar, Bengaluru, Karnataka 560041" ),
+	'opening_days'        => 'Mon - Sat',
+	'opening_hours'       => "9:30 AM - 1:30 PM\n4:00 PM - 8:30 PM",
+	'closed_text'         => 'Sunday : Closed',
+	'copyright_text'      => '© Dr.Shilpa Shetty’s Dental Clinic. All rights reserved.',
+	'social_whatsapp'     => 'https://wa.me/917676859180',
+	'google_rating'       => 5,
+	'google_review_count' => 208,
+	'google_reviews_url'  => 'https://share.google/WMsO2rIlFvTckNw3a',
 );
 
 foreach ( $dssdc_options as $dssdc_name => $dssdc_value ) {
@@ -205,6 +208,24 @@ $dssdc_home_fields = array(
 	'services'                   => $dssdc_services,
 	'services_button_label'      => 'Book your Appointment',
 	'reviews_heading'            => 'Client Reviews',
+	'reviews'                    => array(
+		array(
+			'name'   => 'Aashika Beemaraj',
+			'rating' => 5,
+			'text'   => 'Doctor and staff are very polite. The clinic is very hygienic. Doctor explains the procedure and process very calmly. You can ask your queries and she explains tem in a very poised way.',
+		),
+		array(
+			'name'   => 'Tarun R',
+			'rating' => 5,
+			'text'   => 'Great experience at the clinic. The dentist was professional and the treatment was comfortable. Highly recommended!',
+		),
+		array(
+			'name'   => 'Chandru Manjushree',
+			'rating' => 5,
+			'text'   => 'Very Good Hospitality for this clinic, Dr. Shilpa Madam was so professional and kind and the staff was also very friendly. I highly recommended to this clinic any kind of dental issues...',
+		),
+	),
+	'reviews_button_label'       => 'View more',
 	'gallery_featured_image'     => $dssdc_media['inauguration'],
 	'gallery_caption_line_1'     => 'Inauguration',
 	'gallery_caption_line_2'     => 'Adv. Designation',

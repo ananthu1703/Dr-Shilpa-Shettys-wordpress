@@ -155,16 +155,30 @@ function dssdc_register_field_groups() {
 
 				dssdc_tab( 'google', __( 'Google reviews', 'dr-shilpa-shettys-dental-clinic' ) ),
 				dssdc_field(
-					'google_api_key',
-					__( 'Google Places API key', 'dr-shilpa-shettys-dental-clinic' ),
-					'password',
-					array( 'instructions' => __( 'Used only on the server. Restrict the key to the Places API (New).', 'dr-shilpa-shettys-dental-clinic' ) )
+					'google_rating',
+					__( 'Google rating', 'dr-shilpa-shettys-dental-clinic' ),
+					'number',
+					array(
+						'min'          => 1,
+						'max'          => 5,
+						'step'         => 0.1,
+						'instructions' => __( 'The overall rating on the clinic\'s Google page, e.g. 4.9. Leave empty to hide the rating badges.', 'dr-shilpa-shettys-dental-clinic' ),
+					)
 				),
 				dssdc_field(
-					'google_place_id',
-					__( 'Google Place ID', 'dr-shilpa-shettys-dental-clinic' ),
-					'text',
-					array( 'instructions' => __( 'Reviews refresh at most once every 24 hours. Saving this page refreshes them now.', 'dr-shilpa-shettys-dental-clinic' ) )
+					'google_review_count',
+					__( 'Number of Google reviews', 'dr-shilpa-shettys-dental-clinic' ),
+					'number',
+					array(
+						'min'  => 0,
+						'step' => 1,
+					)
+				),
+				dssdc_field(
+					'google_reviews_url',
+					__( 'Google reviews link', 'dr-shilpa-shettys-dental-clinic' ),
+					'url',
+					array( 'instructions' => __( 'Opened by the View more button and the rating badges.', 'dr-shilpa-shettys-dental-clinic' ) )
 				),
 			),
 		)
@@ -292,11 +306,50 @@ function dssdc_register_field_groups() {
 				dssdc_field( 'services_button_label', __( 'Book button label', 'dr-shilpa-shettys-dental-clinic' ) ),
 
 				dssdc_tab( 'reviews', __( 'Reviews', 'dr-shilpa-shettys-dental-clinic' ) ),
+				dssdc_field( 'reviews_heading', __( 'Section heading', 'dr-shilpa-shettys-dental-clinic' ) ),
 				dssdc_field(
-					'reviews_heading',
-					__( 'Section heading', 'dr-shilpa-shettys-dental-clinic' ),
+					'reviews',
+					__( 'Reviews', 'dr-shilpa-shettys-dental-clinic' ),
+					'repeater',
+					array(
+						'layout'       => 'block',
+						'button_label' => __( 'Add review', 'dr-shilpa-shettys-dental-clinic' ),
+						'instructions' => __( 'Copy reviews from the clinic\'s Google page. Drag to change the order. The section is hidden when there are no reviews.', 'dr-shilpa-shettys-dental-clinic' ),
+						'sub_fields'   => array(
+							dssdc_field( 'name', __( 'Name', 'dr-shilpa-shettys-dental-clinic' ), 'text', array( 'required' => 1 ) ),
+							dssdc_field(
+								'rating',
+								__( 'Stars', 'dr-shilpa-shettys-dental-clinic' ),
+								'select',
+								array(
+									'choices'       => array(
+										5 => '★★★★★',
+										4 => '★★★★',
+										3 => '★★★',
+										2 => '★★',
+										1 => '★',
+									),
+									'default_value' => 5,
+									'return_format' => 'value',
+								)
+							),
+							dssdc_field(
+								'text',
+								__( 'Review', 'dr-shilpa-shettys-dental-clinic' ),
+								'textarea',
+								array(
+									'rows'     => 4,
+									'required' => 1,
+								)
+							),
+						),
+					)
+				),
+				dssdc_field(
+					'reviews_button_label',
+					__( 'Button label', 'dr-shilpa-shettys-dental-clinic' ),
 					'text',
-					array( 'instructions' => __( 'Reviews and ratings come live from Google. Add the API key and Place ID in Clinic Settings.', 'dr-shilpa-shettys-dental-clinic' ) )
+					array( 'instructions' => __( 'The button opens the Google reviews link from Clinic Settings.', 'dr-shilpa-shettys-dental-clinic' ) )
 				),
 
 				dssdc_tab( 'gallery', __( 'Gallery', 'dr-shilpa-shettys-dental-clinic' ) ),

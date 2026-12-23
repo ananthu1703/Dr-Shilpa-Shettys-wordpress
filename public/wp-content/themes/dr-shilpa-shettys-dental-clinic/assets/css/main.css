@@ -884,9 +884,30 @@ button {
 	text-align: left;
 }
 
-.dssdc-reviews__arrows {
+.dssdc-reviews__more {
 	display: flex;
-	gap: 13px;
+}
+
+.dssdc-reviews__button {
+	display: inline-flex;
+	gap: 12px;
+	align-items: center;
+	height: 48px;
+	padding: 0 24px;
+	font-size: 16px;
+	font-weight: 700;
+	line-height: 20px;
+	color: #fff;
+	text-transform: uppercase;
+	white-space: nowrap;
+	background: var(--dssdc-red);
+	border-radius: 50px;
+}
+
+.dssdc-reviews__button img {
+	width: 12.3px;
+	height: 6.7px;
+	transform: rotate(-90deg);
 }
 
 .dssdc-reviews__viewport {
@@ -958,19 +979,6 @@ button {
 .dssdc-review__avatar {
 	width: 50px;
 	height: 50px;
-}
-
-.dssdc-reviews__attribution {
-	position: relative;
-	padding-bottom: 28px;
-	margin-top: -49px;
-	font-size: 14px;
-	line-height: 20px;
-	color: var(--dssdc-text);
-}
-
-.dssdc-reviews__attribution a {
-	text-decoration: underline;
 }
 
 /* Gallery */
@@ -1606,10 +1614,6 @@ button {
 	background: var(--dssdc-red);
 }
 
-.dssdc-review__author a:hover {
-	color: var(--dssdc-red);
-}
-
 /* Fallback page */
 
 .dssdc-page {
@@ -2179,7 +2183,7 @@ button {
 	/* Reviews */
 
 	.dssdc-reviews {
-		padding: 39px 0 17px;
+		padding: 39px 0 49px;
 		border-bottom: 0;
 	}
 
@@ -2240,24 +2244,18 @@ button {
 		height: 41px;
 	}
 
-	.dssdc-reviews__arrows {
+	.dssdc-reviews__more {
 		order: 2;
+		gap: 13px;
 		align-items: center;
 		margin: 30px -20px 0;
 	}
 
-	.dssdc-reviews__arrows::before,
-	.dssdc-reviews__arrows::after {
+	.dssdc-reviews__more::before,
+	.dssdc-reviews__more::after {
 		flex: 1;
 		content: "";
 		border-top: 1px solid #e4e4e4;
-	}
-
-	.dssdc-reviews__attribution {
-		order: 3;
-		padding-bottom: 0;
-		margin-top: 12px;
-		text-align: center;
 	}
 
 	/* Gallery */
@@ -2548,6 +2546,7 @@ button {
 	.dssdc-btn,
 	.dssdc-booking__card,
 	.dssdc-arrow,
+	.dssdc-reviews__button,
 	.dssdc-pill,
 	.dssdc-rating {
 		transition: transform 0.25s var(--dssdc-ease), box-shadow 0.25s var(--dssdc-ease);
@@ -2556,6 +2555,7 @@ button {
 	.dssdc-btn:hover,
 	.dssdc-booking__card:hover,
 	.dssdc-arrow:hover,
+	.dssdc-reviews__button:hover,
 	.dssdc-pill:hover,
 	.dssdc-rating:hover {
 		transform: translateY(-3px);
