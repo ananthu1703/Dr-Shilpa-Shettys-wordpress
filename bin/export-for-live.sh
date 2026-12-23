@@ -4,7 +4,7 @@
 # Usage: bin/export-for-live.sh yourdomain.com
 #
 # Creates three files in dist/:
-#   site.zip       WordPress files (no wp-config.php, logs or caches)
+#   site.zip       WordPress files with the fresh wp-config.php (no logs or caches)
 #   database.sql   Database with every localhost address changed to https://yourdomain.com
 #   wp-config.php  Fresh config with new security keys; fill in the 3 database values on the server
 #
@@ -79,6 +79,7 @@ if ( ! defined( \"ABSPATH\" ) ) {
 require_once ABSPATH . \"wp-settings.php\";
 ";
 ' > "$dist/wp-config.php"
+(cd "$dist" && zip -q site.zip wp-config.php)
 
 echo
 echo "Done. Upload these from $(pwd)/$dist:"
