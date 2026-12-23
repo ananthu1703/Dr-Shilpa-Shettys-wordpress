@@ -7,6 +7,7 @@ Custom WordPress theme for the clinic's single-page website.
 - `public/wp-content/themes/dr-shilpa-shettys-dental-clinic/` is the theme
 - `bin/seed-content.php` activates the theme, creates the homepage, imports the photos and fills every field
 - `bin/serve.sh` runs the site locally on http://localhost:8080
+- `bin/export-for-live.sh yourdomain.com` packs the files, database and a fresh `wp-config.php` into `dist/` for the live server
 - `design-source/media/` has the original photos used by the seed script
 - `tools/` has the PHPCS, ESLint and Stylelint configs
 
